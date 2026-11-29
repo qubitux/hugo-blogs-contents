@@ -6,7 +6,7 @@
 #     -> 检出内容 + 检出主题仓库
 #     -> make oss-replace：列举 OSS 上已有的图片，把 md 里的本地图片链接换成 OSS URL
 #     -> make build-ci：用 Hugo 构建出静态文件（public/）
-#     -> 把 public/ 推送到 quhongbin/quhongbin.github.io
+#     -> 把 public/ 推送到 qubitux/qubitux.github.io
 #
 # 为什么图片要这样处理：
 #   static/ 目录没有纳入 git（见 .gitignore），CI 检出代码后根本不存在图片文件，
@@ -30,7 +30,7 @@
 #        OSS_ACCESS_KEY_SECRET  AccessKey Secret
 #      CI 只列举对象，RAM 子账号授予 oss:ListObjects 即可，不需要写权限
 #      （本地 make build 上传才需要 oss:PutObject）。详见文件末尾附录。
-#   3. 目标仓库 quhongbin.github.io 的 Settings -> Pages，
+#   3. 目标仓库 qubitux.github.io 的 Settings -> Pages，
 #      Build and deployment -> Source 选择 "Deploy from a branch"，
 #      Branch 选 main、目录选 / (root)，保存。
 # ------------------------------------------------------------
@@ -111,7 +111,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           # 主题仓库的完整名称，格式是「用户名/仓库名」。
-          repository: quhongbin/hugo-theme
+          repository: qubitux/hugo-theme
           # 要拉取的分支。主题仓库默认分支是 main。
           # 若想锁定主题版本，可以改成标签名或具体的 commit SHA（推荐，避免主题改版把站点搞崩）。
           ref: main
@@ -211,7 +211,7 @@ jobs:
       # ------------------------------------------------------------
       # 7. 推送到 <用户名>.github.io 仓库
       # ------------------------------------------------------------
-      - name: 发布到 quhongbin.github.io
+      - name: 发布到 qubitux.github.io
         uses: peaceiris/actions-gh-pages@v4
         with:
           # 阻止内置GITHUB_TOKEN被持久化
@@ -219,8 +219,8 @@ jobs:
           # 跨仓库推送必须用 PAT（内置 GITHUB_TOKEN 只作用于本仓库）。
           personal_token: ${{ secrets.GH_RW_BLOG }}
           # 目标仓库，格式「用户名/仓库名」。GitHub Pages 用户站的固定命名规则是
-          # <用户名>.github.io，访问地址就是 https://quhongbin.github.io/。
-          external_repository: quhongbin/quhongbin.github.io
+          # <用户名>.github.io，访问地址就是 https://qubitux.github.io/。
+          external_repository: qubitux/qubitux.github.io
           # 推送到目标仓库的哪个分支。该仓库默认分支是 main，
           # 并且 Pages 的发布源要设置成这个分支（根目录），两者必须一致。
           publish_branch: main
@@ -249,12 +249,12 @@ jobs:
 # 方式一（推荐）：Fine-grained token，权限更精确
 #   1. GitHub 右上角头像 -> Settings -> Developer settings
 #      -> Personal access tokens -> Fine-grained tokens -> Generate new token
-#   2. Resource owner 选 quhongbin，Repository access 选 "Only select repositories"，
+#   2. Resource owner 选 qubitux，Repository access 选 "Only select repositories"，
 #      勾选以下2个仓库生产GH_PAT：
 #        - hugo-blogs-contents  （权限：Contents = Read-only，用于读取代码）
 #        - hugo-theme           （权限：Contents = Read-only，用于检出主题；私有主题才需要，公开仓库也需要 token 才能跨仓库 checkout）
 #      勾选以下1个仓库生产GH_RW_BLOG：
-#        - quhongbin.github.io  （权限：Contents = Read and write，用于推送构建产物）
+#        - qubitux.github.io  （权限：Contents = Read and write，用于推送构建产物）
 #   3. 生成后复制，到 hugo-blogs-contents 仓库
 #      Settings -> Secrets and variables -> Actions -> New repository secret，
 #      Name 填 GH_PAT，Secret 粘贴刚才的 token，保存。
@@ -328,7 +328,7 @@ jobs:
 #             curl -X POST \
 #               -H "Accept: application/vnd.github+json" \
 #               -H "Authorization: Bearer ${{ secrets.CROSS_REPO_TOKEN }}" \
-#               https://api.github.com/repos/quhongbin/hugo-blogs-contents/dispatches \
+#               https://api.github.com/repos/qubitux/hugo-blogs-contents/dispatches \
 #               -d '{"event_type":"theme-updated"}'
 #
 # 其中 CROSS_REPO_TOKEN 是主题仓库里的 secret（需要有 hugo-blogs-contents 的写权限），

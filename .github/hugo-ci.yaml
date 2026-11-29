@@ -34,7 +34,7 @@ themesDir: themes
 #
 # 若绑定了自定义域名（如 www.example.com），把这里改成该域名即可，
 # 同时记得在目标仓库里放一个 CNAME 文件（或在 workflow 里配置 cname 参数）。
-baseURL: https://quhongbin.github.io/
+baseURL: https://qubitux.github.io/
 
 # ------------------------------------------------------------
 # 构建环境（可选，按需打开）
