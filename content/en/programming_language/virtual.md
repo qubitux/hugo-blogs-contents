@@ -141,4 +141,4 @@ Draw Circle
 
 ### Reloaeted Notes {#reloaeted-notes}
 
-[os-reference]({{< relref "../os/operating-system.md" >}})
+[os-reference]({{< relref "../operating_system/operating-system.md" >}})
