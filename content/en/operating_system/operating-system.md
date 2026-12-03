@@ -46,7 +46,7 @@ Memory Alignment means:
 
 ## stack and heap <span class="tag"><span class="ATTACH">ATTACH</span></span> {#stack-and-heap}
 
-{{< figure src="/ox-hugo/clipboard-20260607T141249.png" >}}
+{{< figure src="images/clipboard-20260607T141249.png" >}}
 
 
 ## Virtualization(Three Easy Pieces) {#virtualization--three-easy-pieces}
@@ -109,7 +109,7 @@ exact copy of the calling process. To the OS, there are two same programs is run
 
 #### Process Creation: A Little More Detail {#process-creation-a-little-more-detail}
 
-{{< figure src="/ox-hugo/clipboard-20260607T155546.png" >}}
+{{< figure src="images/clipboard-20260607T155546.png" >}}
 
 How does the OS get a program up and running?
 
@@ -134,7 +134,7 @@ Summary,before running anything, the OS clearly must do some work to get the imp
 -   Ready
 -   Blocked
 
-[[![](/ox-hugo/clipboard-20260607T163538.png)]
+[[![](images/clipboard-20260607T163538.png)]
 
 
 #### Data Structures {#data-structures}
@@ -182,7 +182,7 @@ But we need a method to let the kernel jump into specify address(e.g. the proces
 
 if only one of the situations above is triggerd, the trap handler program will handle it
 
-![](/ox-hugo/clipboard-20260615T173537.png)
+![](images/clipboard-20260615T173537.png)
 _timeline for trap table set up_
 
 1.  Switcing Between Context
@@ -300,7 +300,7 @@ OS with hardware's help turns the ugly physical mechanism into something that is
     1.  internal fragmentation
         As it allocate a fixed-sized contiguous physical memory for entire process(include codes, heap, stack so forth), the spaces bettwen head and stack is internal fragmentation;
 
-    {{< figure src="/ox-hugo/dynamic-relocation.png" >}}
+    {{< figure src="images/dynamic-relocation.png" >}}
 
 
 ### <span class="org-todo todo DOING">DOING</span> segmenation {#segmenation}
@@ -317,18 +317,18 @@ each of logical segmentation(e.g. code, heap, stack) from process has a base-and
 | Heap    | 34K  | 2K   |
 | Stack   | 28K  | 2K   |
 
-![](/ox-hugo/segmentation.png)
+![](images/segmentation.png)
    .
 Example
 virtual address 4200 in the heap,In physical address space the heap of base is 28K. So the offset is 104 as 4200 minus 4096(as heap start at 4K in process address space), then the reflecting physical address is 28K plus 104
 
-{{< figure src="/ox-hugo/allocate-by-segmentation.png" >}}
+{{< figure src="images/allocate-by-segmentation.png" >}}
 
 1.  How to select segment we referring to correctly?
 
 In vmx/vms system, it provided a explicit approach to chop up the address space into segment based on the top a few bits of virtual address
 
-{{< figure src="/ox-hugo/approch_to_segmentation.png" >}}
+{{< figure src="images/approch_to_segmentation.png" >}}
 
 the top two bits is used to select which segments to locate physical address by offset(indicated by the others bits)
 
@@ -375,7 +375,7 @@ With protection bits, the hardware algorithm described earlier would also have t
     2). External fragmentation
     as far as I konw, segmentation can be allocated in different size. If per process has a number of segments, consequently, whole chunks have been allocated is non-contiguous
 
-{{< figure src="/ox-hugo/segmentation_compact.png" >}}
+{{< figure src="images/segmentation_compact.png" >}}
 
 One solution to this problem would be to compact physical memory by rearranging the existing segments.
 there are many algorithm polics to select which chunk will be rearranged by chunk status
@@ -408,12 +408,12 @@ Splitting and Coalescing
 
 Assume there is only 30 Byte have been allocated in heap, and the address of middle-part have been used
 
-{{< figure src="/ox-hugo/30_bytes_allocated.png" >}}
+{{< figure src="images/FreeSpace-Management/30_bytes_allocated.png" >}}
 
 In this case, the request need the memory which more than 10 bytes, it's will fail to allocate and return NULL; there isn't singal contiguous chunk of memory of that size availabel
 
 Assume it request for single byte of memory. In this case, the allocater will perform an action known as **splitting** : it will find free chunk of memory that satisfy the request and split it into two.
-![](/ox-hugo/splitting.png)
+![](images/FreeSpace-Management/splitting.png)
 
 then the left chunk has been allocated to the request, the right chunk minus single byte
 
@@ -422,7 +422,7 @@ then the left chunk has been allocated to the request, the right chunk minus sin
 
 A corollary mechanism in most allocator is known as **coalescing** of free space
 
-{{< figure src="/ox-hugo/coalesce_free_space.png" >}}
+{{< figure src="images/FreeSpace-Management/coalesce_free_space.png" >}}
 
 when managed region memory space have contiguous address, The machenism is triggerd to coalesce the chunks
 
@@ -442,7 +442,7 @@ when managed region memory space have contiguous address, The machenism is trigg
     } header_t;
     ```
 
-    {{< figure src="/ox-hugo/header_track_size.png" >}}
+    {{< figure src="images/FreeSpace-Management/header_track_size.png" >}}
 
     Thus far, we know it how to track the size and why the interface free() accept singal poniter parameter
 
@@ -452,9 +452,11 @@ when managed region memory space have contiguous address, The machenism is trigg
 
 -  Embedding A Free List
 
+    {{< important >}}
     maintained the said Free List as as separate unit. It cast additional performance overhead.
     In more typical list, when you need space for the node by calling malloc(). Unfortunately, you can't do this in memory-allocation library. Instead, you need build the list inside the free space itself, as the subtitle stated.
     why we need Embedding A Free List?
+    {{< /important >}}
 
     -   dynamic extend heap
     -   management convience
@@ -462,7 +464,7 @@ when managed region memory space have contiguous address, The machenism is trigg
 
     Assume we get 4K heap via malloc(), and virtual addres is 16384
 
-    {{< figure src="/ox-hugo/Embedding_Free_List.svg" >}}
+    {{< figure src="images/FreeSpace-Management/Embedding_Free_List.svg" >}}
 
     When the three chunks are freed, there are a few of fragments in heap. So we need merge the chunks by coalescing
 
@@ -494,7 +496,7 @@ when managed region memory space have contiguous address, The machenism is trigg
 
     before, we assumed the \\(T\_{arrival}\\) equal 0. Now illustrating the other example. This time, Assume A arrives at \\(t = 0 \\) and needs to run for 100 seconds, whereas B and C arrive at \\(t = 10\\) and each need to run for 10 seconds. With pure SJF, it seen in
 
-    ![](/ox-hugo/2026-06-17_14-38-39_screenshot.png)
+    ![](images/2026-06-17_14-38-39_screenshot.png)
     In particular, the Job B and C are forced to wait until Job A has completed. This looks like non-preemptive scheduler
 
     -   average turnaround time
@@ -510,7 +512,7 @@ when managed region memory space have contiguous address, The machenism is trigg
     -   Shortest Time-to-Completion First
         To address this concern, it can **preemt** job A with aforementioned acknowledge about **context switching** and **timer interrupts** . Just add preemption to SJF as the **Shortest Time-to-Completion First** or **Preemptive Shortest Job First** scheduler. With STCS in previous conditions, it seems in
 
-    {{< figure src="/ox-hugo/2026-06-17_15-18-38_screenshot.png" >}}
+    {{< figure src="images/2026-06-17_15-18-38_screenshot.png" >}}
 
     | Job | Turnaround | priority |
     |-----|------------|----------|
@@ -531,7 +533,7 @@ when managed region memory space have contiguous address, The machenism is trigg
 
     imagine sitting at a terminal, typing, and having to wait 10 seconds to see a response from the system just because some other job got scheduled in front of yours: not too pleasant.
 
-    {{< figure src="/ox-hugo/2026-06-22_17-16-20_screenshot.png" >}}
+    {{< figure src="images/2026-06-22_17-16-20_screenshot.png" >}}
 
     Thus, we are left with another problem: how can we build a scheduler
     that is sensitive to response time? <span class="org-target" id="org-target--response-time"></span>
@@ -539,7 +541,7 @@ when managed region memory space have contiguous address, The machenism is trigg
     1.  Round Robin Scheduling
         To solve [this problem](#org-target--response-time), a new scheduling algorithm will be learned, classically referred to as Round Robin algorithm. The basic idea is simple: runs job for a  **Time Slice** (sometimes called a **scheduling quantum** ) and then switches to the next job in the run queue. It reapeatlly does so until the jobs are finished. For this reason, RR called also **time-slicing** .
 
-    {{< figure src="/ox-hugo/2026-06-22_17-15-52_screenshot.png" >}}
+    {{< figure src="images/2026-06-22_17-15-52_screenshot.png" >}}
 
     > Note that, the length of time slice must be multiple of timer-interrupt period
 
@@ -552,10 +554,10 @@ when managed region memory space have contiguous address, The machenism is trigg
     1.  Incorporating I/O
         If the jobs have operation of I/O, it will run exclusively on CPU without scheduling algorithm; just imagine two jobs A and B, both spend 10ms every time slice. But A is broken into 10ms excess sub-jobs (such as operation of I/O,responsive network)
 
-    {{< figure src="/ox-hugo/2026-06-23_15-06-04_screenshot.png" >}}
+    {{< figure src="images/2026-06-23_15-06-04_screenshot.png" >}}
 
     p   A coommon approach is to treat echo 10-ms sub-job of A as an independent job,With STCF, the choice is clear: choose the shorter one, in this case A. Then, when the first sub-job of A has completed, only B is left, and it begins running. Then a new sub-job of A is submitted, and it preempts B and runs for 10 ms. Doing so allows for overlap, with the CPU being used by one process while waiting for the I/O of another process to complete; the system is thus better utilized
 
-    {{< figure src="/ox-hugo/2026-06-23_15-37-38_screenshot.png" >}}
+    {{< figure src="images/2026-06-23_15-37-38_screenshot.png" >}}
 
     > In fact, in a general-purpose OS,the OS usually knows very little about the length of echo job. So we need a approach without _priority_ knowleges and like SJF/SCTF
